@@ -18,18 +18,18 @@ export const Testimonials: React.FC = () => {
   ];
 
   return (
-    <section className="py-20 bg-black">
+    <section className="bg-slate-50 py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4">Success Stories</h2>
-          <p className="text-gray-400 text-lg">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-slate-950">Success Stories</h2>
+          <p className="text-slate-600 text-lg">
             Hear from our graduates who transformed their careers through Exelixi
           </p>
         </div>
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {testimonials.map((testimonial, i) => (
-            <div key={i} className="p-8 rounded-xl border border-gray-800 bg-black/50">
-              <p className="text-lg text-gray-300 mb-6">{testimonial.quote}</p>
+            <div key={i} className="p-8 rounded-xl border border-blue-100 bg-white shadow-sm">
+              <p className="text-lg text-slate-700 mb-6">“{testimonial.quote}”</p>
               <div className="flex items-center gap-4">
                 <img
                   src={testimonial.image}
@@ -39,8 +39,8 @@ export const Testimonials: React.FC = () => {
                   className="rounded-full"
                 />
                 <div>
-                  <h4 className="font-semibold">{testimonial.name}</h4>
-                  <p className="text-sm text-gray-400">{testimonial.role}</p>
+                  <h4 className="font-semibold text-slate-950">{testimonial.name}</h4>
+                  <p className="text-sm text-slate-500">{testimonial.role}</p>
                 </div>
               </div>
             </div>
@@ -49,4 +49,4 @@ export const Testimonials: React.FC = () => {
       </div>
     </section>
   );
-}; 
+};

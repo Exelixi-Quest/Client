@@ -1,80 +1,78 @@
-import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { transparentLogo } from "../../../assets";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { blueLogo } from "../../../assets";
 
 export const Header: React.FC = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
-  const menuRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-    };
-  }, []);
-
-  useEffect(() => {
-    setIsMobileMenuOpen(false);
-  }, [location]);
-
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+  const handleLogoClick = () => {
+    navigate(location.pathname === "/" ? "/explore" : "/");
   };
 
+  useEffect(() => {
+    const closeMenu = (event: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", closeMenu);
+    return () => document.removeEventListener("mousedown", closeMenu);
+  }, []);
+
   return (
-    <div ref={menuRef} className="sticky top-0 p-6 flex justify-between items-center h-[100px] text-white border-b border-white/20 bg-[#010101]/50 backdrop-blur-md z-900 md:h-[70px]">
-      <nav className="flex items-center w-full justify-between md:w-auto">
-        <img
-          className="w-full max-w-[150px] cursor-pointer border-r border-white/20 pr-5 md:border-none md:pr-0"
-          src={transparentLogo}
-          alt="logo"
-          onClick={() => navigate("/")}
-        />
+    <header
+      ref={menuRef}
+      className="sticky top-0 z-50 border-b border-blue-100 bg-white/95 backdrop-blur-xl"
+    >
+      <div className="container mx-auto flex h-20 items-center justify-between px-4">
+        <button className="cursor-pointer" onClick={handleLogoClick} aria-label="Exelixi">
+          <img className="h-12 w-auto" src={blueLogo} alt="Exelixi" />
+        </button>
 
-        <div
-          className={`block md:hidden cursor-pointer p-2.5`}
-          onClick={toggleMobileMenu}
-        >
-          <span className={`block w-6 h-0.5 bg-white my-1.5 transition-all duration-300 ${
-            isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''
-          }`}></span>
-          <span className={`block w-6 h-0.5 bg-white my-1.5 transition-all duration-300 ${
-            isMobileMenuOpen ? 'opacity-0' : ''
-          }`}></span>
-          <span className={`block w-6 h-0.5 bg-white my-1.5 transition-all duration-300 ${
-            isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
-          }`}></span>
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
+          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#career-programs">Career programs</a>
+          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#devops-cicd">DevOps &amp; CI/CD</a>
+          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#ai-automation">AI automation</a>
+          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#about">About us</a>
+          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#contact">Contact us</a>
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <Link className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-blue-700" to="/sign-in">Sign in</Link>
+          <Link className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-200 transition-all hover:-translate-y-0.5 hover:bg-blue-700" to="/explore">
+            Explore Exelixi
+          </Link>
         </div>
-      </nav>
 
-      <ul
-        className={`absolute top-[100px] left-0 right-0 bg-[#010101] flex-col py-8 px-6 border-t border-white/20 shadow-lg border-x border-b border-white/10 space-y-6 ${
-          isMobileMenuOpen ? "flex" : "hidden"
-        } md:relative md:top-0 md:flex md:flex-row md:border-none md:bg-transparent md:py-0 md:px-0 md:shadow-none md:space-y-0`}
-      >
-        <li className="inline-block text-base cursor-pointer md:my-2.5 md:mx-4">
-          <Link to="/sign-in" className="hover:text-gray-200">
-            Sign In
-          </Link>
-        </li>
-        <li className="glowing-button">
-          <Link to="/join">
-            <div className="glowing-button-gradient"></div>
-            <div className="glowing-button-inner">
-              <div className="glowing-button-text">Join Exelixi today</div>
-              <div className="glowing-button-inner-overlay"></div>
+        <button
+          className="rounded-lg border border-blue-100 p-2 text-slate-700 lg:hidden"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-expanded={isMenuOpen}
+          aria-label="Toggle navigation"
+        >
+          {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {isMenuOpen && (
+        <nav className="border-t border-blue-100 bg-white px-4 py-5 lg:hidden" aria-label="Mobile navigation">
+          <div className="container mx-auto flex flex-col gap-4">
+            <a className="text-slate-700" href="#career-programs" onClick={() => setIsMenuOpen(false)}>Career programs</a>
+            <a className="text-slate-700" href="#devops-cicd" onClick={() => setIsMenuOpen(false)}>DevOps &amp; CI/CD</a>
+            <a className="text-slate-700" href="#ai-automation" onClick={() => setIsMenuOpen(false)}>AI automation</a>
+            <a className="text-slate-700" href="#about" onClick={() => setIsMenuOpen(false)}>About us</a>
+            <a className="text-slate-700" href="#contact" onClick={() => setIsMenuOpen(false)}>Contact us</a>
+            <div className="flex gap-3 pt-2">
+              <Link className="flex-1 rounded-lg border border-blue-200 px-4 py-3 text-center text-sm font-semibold text-slate-700" to="/sign-in">Sign in</Link>
+              <Link className="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white" to="/explore">Explore Exelixi</Link>
             </div>
-          </Link>
-        </li>
-      </ul>
-    </div>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 };

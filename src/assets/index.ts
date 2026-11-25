@@ -1,3 +1,4 @@
+export { default as blueLogo } from "./exelixi-logo-blue.svg";
 export {default as logo} from "./exelixi-logo.png";
 export {default as transparentLogo} from "./exelixi-log-transparent.png";
 export {default as testimonial1} from "./testimonial/testimonial-1.jpeg";
