@@ -6,13 +6,13 @@ import {
   User,
   Briefcase,
   GraduationCap,
+  CheckCircle2,
 } from "lucide-react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
-import { useApi } from "../../../hooks/useApi";
-import { API_ENDPOINTS } from "../../../utils/apiEndpoints";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { submitToGoogleSheets } from "../../../utils/googleSheets";
 
 const validationSchema = Yup.object({
   firstName: Yup.string().required("Name is required"),
@@ -22,41 +22,21 @@ const validationSchema = Yup.object({
     .required("Email is required"),
   dateOfBirth: Yup.date().required("Date of birth is required"),
   profile: Yup.string().required("Please select what you are looking for"),
-  mobileNumber: Yup.string().required("Mobile number is required"),
+  mobileNumber: Yup.string()
+    .trim()
+    .matches(
+      /^\+[1-9]\d{1,3}\s?\d{10}$/,
+      "Enter a valid country code and 10-digit phone number (for example, +91 9876543210)"
+    )
+    .required("Mobile number is required"),
   workExperience: Yup.string().required("Requirement is required"),
   education: Yup.string().required("Education details are required"),
 });
 
-interface RegisterResponse {
-  userId: string;
-  message: string;
-}
-
-// Modal component
-const Modal: React.FC<{ message: string; onClose: () => void }> = ({
-  message,
-  onClose,
-}) => {
-  return (
-    <div className="fixed inset-0 z-999 flex items-center justify-center bg-slate-900/20 backdrop-blur-sm">
-      <div className="bg-white p-6 rounded-lg shadow-xl border border-blue-100">
-        <p className="text-slate-900 text-lg">{message}</p>
-        <div className="flex justify-center">
-          <button
-            onClick={onClose}
-            className="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded"
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 export const JoiningForm: React.FC = () => {
-  const { postData, error, success, loading } = useApi<RegisterResponse>();
   const [modalMessage, setModalMessage] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleCloseModal = () => {
     setModalMessage(null);
@@ -69,41 +49,78 @@ export const JoiningForm: React.FC = () => {
       email: "",
       dateOfBirth: "",
       profile: "",
-      mobileNumber: "",
+      mobileNumber: "+91 ",
       workExperience: "",
       education: "",
     },
     validationSchema,
     onSubmit: async (values) => {
+      setSubmitting(true);
       try {
-        await postData(API_ENDPOINTS.USER.JOIN, values);
+        await submitToGoogleSheets(
+          import.meta.env.VITE_GOOGLE_CANDIDATE_FORM_URL,
+          { enquiryType: "Candidate Enquiry", ...values }
+        );
+        setModalMessage(
+          "Thank you for your interest! Our team will reach out to you shortly."
+        );
+        formik.resetForm();
+        setSubmitted(true);
       } catch (err) {
         setModalMessage(
-          "Registration failed: " +
+          "Submission failed: " +
             (err instanceof Error ? err.message : "An error occurred")
-        ); // Show modal with error message
+        );
+      } finally {
+        setSubmitting(false);
       }
     },
   });
 
   useEffect(() => {
-    if (success) {
-      setModalMessage("Registration successful!"); // Show modal with success message
-    }
-    if (error) {
-      setModalMessage("Registration failed: " + (error || "An error occurred")); // Show modal with error message
-    }
-  }, [success, error]);
-
-  useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  if (submitted) {
+    return (
+      <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-slate-50 px-4 py-16">
+        <div className="max-w-lg rounded-3xl border border-blue-100 bg-white p-10 text-center shadow-sm">
+          <CheckCircle2 className="mx-auto h-14 w-14 text-blue-600" strokeWidth={2.5} />
+          <h1 className="mt-6 text-3xl font-bold text-slate-950">
+            Thank you for your interest!
+          </h1>
+          <p className="mt-4 leading-7 text-slate-600">
+            Our team will reach out to you shortly.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSubmitted(false)}
+            className="mt-7 rounded-lg border border-blue-200 px-5 py-3 font-semibold text-blue-700"
+          >
+            Submit another requirement
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 bg-slate-50">
       {/* Modal for messages */}
       {modalMessage && (
-        <Modal message={modalMessage} onClose={handleCloseModal} />
+        <div className="fixed inset-0 z-999 flex items-center justify-center bg-slate-900/20 backdrop-blur-sm">
+          <div className="bg-white p-6 rounded-lg shadow-xl border border-blue-100">
+            <p className="text-slate-900 text-lg">{modalMessage}</p>
+            <div className="flex justify-center">
+              <button
+                onClick={handleCloseModal}
+                className="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
       )}
       <ToastContainer />
       <div className="container mx-auto px-4">
@@ -247,13 +264,15 @@ export const JoiningForm: React.FC = () => {
                 </label>
                 <input
                   type="tel"
+                  inputMode="tel"
+                  pattern="\+[1-9][0-9]{1,3}[ ]?[0-9]{10}"
                   {...formik.getFieldProps("mobileNumber")}
                   className={`w-full px-4 py-2.5 bg-white border ${
                     formik.touched.mobileNumber && formik.errors.mobileNumber
                       ? "border-red-500"
                       : "border-blue-200"
                   } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900`}
-                  placeholder="Enter your mobile number"
+                  placeholder="+91 9876543210"
                 />
                 {formik.touched.mobileNumber && formik.errors.mobileNumber && (
                   <div className="text-red-500 text-sm mt-1">
@@ -309,10 +328,10 @@ export const JoiningForm: React.FC = () => {
 
             <button
               type="submit"
-              className={`w-full py-3 px-6 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
-              disabled={loading}
+              className={`w-full py-3 px-6 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors`}
+              disabled={submitting}
             >
-              {loading ? "Submitting..." : "Submit Career Requirement"}
+              {submitting ? "Submitting..." : "Submit Career Requirement"}
             </button>
           </form>
         </div>
