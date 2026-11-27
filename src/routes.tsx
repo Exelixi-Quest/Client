@@ -3,6 +3,7 @@ import { lazy } from 'react';
 import { JoiningForm } from './containers/Landing/components/JoiningForm';
 import { ExploreExelixi } from './containers/Landing/components/ExploreExelixi';
 import { BusinessAutomationForm } from './containers/Landing/components/BusinessAutomationForm';
+import { DevOpsAISupportForm } from './containers/Landing/components/DevOpsAISupportForm';
 
 // Lazy load components for better performance
 const Landing = lazy(() => import('./containers/Landing'));
@@ -31,6 +32,9 @@ export const landingRoutes: RouteObject[] = [
       },{
         path: '/automate-business',
         element: <BusinessAutomationForm />
+      },{
+        path: '/devops-ai-support',
+        element: <DevOpsAISupportForm />
       },{
         path: '*',
         element: <Landing />

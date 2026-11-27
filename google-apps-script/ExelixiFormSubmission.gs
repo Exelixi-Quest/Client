@@ -4,6 +4,7 @@
 // Candidate and Business enquiries are routed to separate spreadsheets.
 const CANDIDATE_SHEET_ID = "1QQh0mvP6CNAsHgaZCYhyQsXSOt2StXXKhWZjLPpia44";
 const BUSINESS_SHEET_ID = "1YF7vZsarT4LI2hoxEy9U0cpdoDYmTXlRqVoPNcSIKqk";
+const DEVOPS_AI_SUPPORT_SHEET_ID = "1QdzW_sa5dUMelIcrN5opxWLG8zYF7VAWn8mul2s_oL8";
 const SHEET_NAME = "Sheet1";
 
 function doPost(request) {
@@ -21,6 +22,8 @@ function doPost(request) {
     let sheetId = "";
     if (payload.enquiryType === "Candidate Enquiry") {
       sheetId = CANDIDATE_SHEET_ID;
+    } else if (payload.enquiryType === "DevOps & AI Support Enquiry") {
+      sheetId = DEVOPS_AI_SUPPORT_SHEET_ID;
     } else if (payload.enquiryType === "Business Enquiry") {
       sheetId = BUSINESS_SHEET_ID;
     } else {
@@ -152,6 +155,65 @@ function doPost(request) {
       sheet.getRange(businessPhoneRow, 6).setNumberFormat("@");
 
       return jsonResponse(true, "Business enquiry saved successfully.");
+    }
+
+    if (payload.enquiryType === "DevOps & AI Support Enquiry") {
+      const headers = [
+        "Timestamp",
+        "Enquiry Type",
+        "Name",
+        "Company",
+        "Email",
+        "Phone",
+        "Support Type",
+        "Project Requirement",
+        "Current Environment",
+        "Expected Timeline"
+      ];
+
+      ensureHeaders(sheet, headers);
+
+      const devopsAiRequiredFields = [
+        payload.name,
+        payload.company,
+        payload.email,
+        payload.phone,
+        payload.supportType,
+        payload.requirement,
+        payload.currentEnvironment,
+        payload.timeline
+      ];
+
+      if (devopsAiRequiredFields.some((value) => !value || String(value).trim() === "")) {
+        return jsonResponse(false, "All DevOps/AI support fields are required.");
+      }
+
+      if (!isValidEmail(payload.email)) {
+        return jsonResponse(false, "Enter a valid email address.");
+      }
+
+      if (!isValidPhone(payload.phone)) {
+        return jsonResponse(false, "Enter a valid 10-digit phone number.");
+      }
+
+      sheet.getRange("F:F").setNumberFormat("@");
+      sheet.appendRow([
+        timestamp,
+        "DevOps & AI Support Enquiry",
+        payload.name || "",
+        payload.company || "",
+        payload.email || "",
+        String(payload.phone || "").trim(),
+        payload.supportType || "",
+        payload.requirement || "",
+        payload.currentEnvironment || "",
+        payload.timeline || ""
+      ]);
+
+      const devopsAiPhoneRow = sheet.getLastRow();
+      sheet.getRange(devopsAiPhoneRow, 6).setNumberFormat("@");
+
+      return jsonResponse(true, "DevOps/AI support enquiry saved successfully.");
     }
 
     return jsonResponse(false, "Unknown enquiry type.");

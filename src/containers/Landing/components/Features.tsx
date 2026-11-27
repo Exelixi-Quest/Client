@@ -13,11 +13,11 @@ export const Features: React.FC = () => {
     },
     {
       icon: GitBranch,
-      title: "Support your DevOps & CI/CD",
-      description: "Strengthen your software delivery with reliable pipelines, cloud infrastructure, automation and platform support.",
-      highlights: ["CI/CD implementation", "Kubernetes & cloud support", "Monitoring & release automation"],
-      link: "/company-contact",
-      linkText: "Discuss DevOps support",
+      title: "Support for DevOps & AI",
+      description: "Accelerate reliable software delivery and integrate practical AI solutions through expert-led DevOps, cloud and automation support.",
+      highlights: ["CI/CD and delivery automation", "Cloud and Kubernetes support", "AI implementation and monitoring"],
+      link: "/devops-ai-support",
+      linkText: "Discuss DevOps / AI support",
     },
     {
       icon: BrainCircuit,
