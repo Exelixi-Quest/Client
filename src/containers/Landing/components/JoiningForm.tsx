@@ -7,12 +7,14 @@ import {
   Briefcase,
   GraduationCap,
   CheckCircle2,
+  X,
 } from "lucide-react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { submitToGoogleSheets } from "../../../utils/googleSheets";
+import { useNavigate } from "react-router-dom";
 
 const validationSchema = Yup.object({
   firstName: Yup.string().required("Name is required"),
@@ -31,6 +33,7 @@ const validationSchema = Yup.object({
 });
 
 export const JoiningForm: React.FC = () => {
+  const navigate = useNavigate();
   const [modalMessage, setModalMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -75,10 +78,24 @@ export const JoiningForm: React.FC = () => {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = window.setTimeout(() => navigate("/"), 3000);
+    return () => window.clearTimeout(timer);
+  }, [submitted, navigate]);
+
   if (submitted) {
     return (
       <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-slate-50 px-4 py-16">
-        <div className="max-w-lg rounded-3xl border border-blue-100 bg-white p-10 text-center shadow-sm">
+        <div className="relative max-w-lg rounded-3xl border border-blue-100 bg-white p-10 text-center shadow-sm">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            aria-label="Close and return to homepage"
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          >
+            <X className="h-5 w-5" />
+          </button>
           <CheckCircle2 className="mx-auto h-14 w-14 text-blue-600" strokeWidth={2.5} />
           <h1 className="mt-6 text-3xl font-bold text-slate-950">
             Thank you for your interest!
@@ -86,13 +103,6 @@ export const JoiningForm: React.FC = () => {
           <p className="mt-4 leading-7 text-slate-600">
             Our team will reach out to you shortly.
           </p>
-          <button
-            type="button"
-            onClick={() => setSubmitted(false)}
-            className="mt-7 rounded-lg border border-blue-200 px-5 py-3 font-semibold text-blue-700"
-          >
-            Submit another requirement
-          </button>
         </div>
       </section>
     );

@@ -1,11 +1,14 @@
-import React, { useState } from "react";
-import { Building2, CheckCircle2, Mail, Phone, User } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Building2, CheckCircle2, Mail, Phone, User, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { submitToGoogleSheets } from "../../../utils/googleSheets";
 
 export const BusinessAutomationForm: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   const submitForm = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -39,22 +42,32 @@ export const BusinessAutomationForm: React.FC = () => {
     }
   };
 
+  useEffect(() => {
+    if (submitted) {
+      const timer = setTimeout(() => {
+        navigate("/");
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [submitted, navigate]);
+
   if (submitted) {
     return (
       <section className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-slate-50 px-4 py-16">
-        <div className="max-w-lg rounded-3xl border border-blue-100 bg-white p-10 text-center shadow-sm">
+        <div className="relative max-w-lg rounded-3xl border border-blue-100 bg-white p-10 text-center shadow-sm">
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            aria-label="Close and return to homepage"
+            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          >
+            <X className="h-5 w-5" />
+          </button>
           <CheckCircle2 className="mx-auto h-14 w-14 text-blue-600" />
           <h1 className="mt-6 text-3xl font-bold text-slate-950">Thank you for your interest!</h1>
           <p className="mt-4 leading-7 text-slate-600">
             Our team will reach out to you shortly.
           </p>
-          <button
-            type="button"
-            onClick={() => setSubmitted(false)}
-            className="mt-7 rounded-lg border border-blue-200 px-5 py-3 font-semibold text-blue-700"
-          >
-            Submit another requirement
-          </button>
         </div>
       </section>
     );
