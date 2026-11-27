@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build:prod"
+  publish = "dist"
+
+[build.environment]
+  VITE_GOOGLE_CANDIDATE_FORM_URL = "https://script.google.com/macros/s/AKfycbwlrUlnKgHJvZ-cNBDPvlDJlqs7G2FxhT6iWxzJferBd8d1ctJ6Xt_94wd3OYGmVjV0/exec"
+  VITE_GOOGLE_BUSINESS_FORM_URL = "https://script.google.com/macros/s/AKfycbwlrUlnKgHJvZ-cNBDPvlDJlqs7G2FxhT6iWxzJferBd8d1ctJ6Xt_94wd3OYGmVjV0/exec"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
