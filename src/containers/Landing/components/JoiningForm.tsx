@@ -58,9 +58,6 @@ export const JoiningForm: React.FC = () => {
           import.meta.env.VITE_GOOGLE_CANDIDATE_FORM_URL,
           { enquiryType: "Candidate Enquiry", ...values }
         );
-        setModalMessage(
-          "Thank you for your interest! Our team will reach out to you shortly."
-        );
         formik.resetForm();
         setSubmitted(true);
       } catch (err) {
