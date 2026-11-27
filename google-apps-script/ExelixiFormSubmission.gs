@@ -71,8 +71,8 @@ function doPost(request) {
         return jsonResponse(false, "Enter a valid email address.");
       }
 
-      if (!isValidInternationalPhone(payload.mobileNumber)) {
-        return jsonResponse(false, "Enter a valid country code and 10-digit phone number.");
+      if (!isValidPhone(payload.mobileNumber)) {
+        return jsonResponse(false, "Enter a valid 10-digit mobile number.");
       }
 
       sheet.getRange("H:H").setNumberFormat("@");
@@ -130,8 +130,8 @@ function doPost(request) {
         return jsonResponse(false, "Enter a valid email address.");
       }
 
-      if (!isValidInternationalPhone(payload.phone)) {
-        return jsonResponse(false, "Enter a valid country code and 10-digit phone number.");
+      if (!isValidPhone(payload.phone)) {
+        return jsonResponse(false, "Enter a valid 10-digit phone number.");
       }
 
       sheet.getRange("F:F").setNumberFormat("@");
@@ -187,6 +187,6 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email).trim());
 }
 
-function isValidInternationalPhone(phone) {
-  return /^\+[1-9][0-9]{1,3}\s?[0-9]{10}$/.test(String(phone).trim());
+function isValidPhone(phone) {
+  return /^[0-9]{10}$/.test(String(phone).trim());
 }

@@ -78,7 +78,7 @@ export const BusinessAutomationForm: React.FC = () => {
           </div>
           <div className="grid gap-6 md:grid-cols-2">
             <label className="text-sm font-semibold text-slate-700"><span className="flex items-center gap-2"><Mail className="h-4 w-4 text-blue-600" />Work email</span><input required type="email" name="email" className={inputClass} placeholder="you@company.com" /></label>
-            <label className="text-sm font-semibold text-slate-700"><span className="flex items-center gap-2"><Phone className="h-4 w-4 text-blue-600" />Phone number</span><input required type="tel" inputMode="tel" pattern="\+[1-9][0-9]{1,3}[ ]?[0-9]{10}" name="phone" defaultValue="+91 " className={inputClass} placeholder="+91 9876543210" /></label>
+            <label className="text-sm font-semibold text-slate-700"><span className="flex items-center gap-2"><Phone className="h-4 w-4 text-blue-600" />Phone number</span><input required type="tel" inputMode="tel" pattern="[0-9]{10}" maxLength={10} name="phone" className={inputClass} placeholder="9876543210" /></label>
           </div>
           <label className="text-sm font-semibold text-slate-700">What process do you want to automate?<textarea required name="process" rows={4} className={inputClass} placeholder="Describe the repetitive or manual process..." /></label>
           <label className="text-sm font-semibold text-slate-700">What tools or systems are currently used?<textarea required name="systems" rows={3} className={inputClass} placeholder="For example: Excel, CRM, WhatsApp, ERP, website, cloud services..." /></label>

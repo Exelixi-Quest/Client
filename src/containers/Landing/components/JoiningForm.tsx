@@ -24,10 +24,7 @@ const validationSchema = Yup.object({
   profile: Yup.string().required("Please select what you are looking for"),
   mobileNumber: Yup.string()
     .trim()
-    .matches(
-      /^\+[1-9]\d{1,3}\s?\d{10}$/,
-      "Enter a valid country code and 10-digit phone number (for example, +91 9876543210)"
-    )
+    .matches(/^\d{10}$/, "Enter a valid 10-digit mobile number")
     .required("Mobile number is required"),
   workExperience: Yup.string().required("Requirement is required"),
   education: Yup.string().required("Education details are required"),
@@ -49,7 +46,7 @@ export const JoiningForm: React.FC = () => {
       email: "",
       dateOfBirth: "",
       profile: "",
-      mobileNumber: "+91 ",
+      mobileNumber: "",
       workExperience: "",
       education: "",
     },
@@ -265,14 +262,15 @@ export const JoiningForm: React.FC = () => {
                 <input
                   type="tel"
                   inputMode="tel"
-                  pattern="\+[1-9][0-9]{1,3}[ ]?[0-9]{10}"
+                  pattern="[0-9]{10}"
+                  maxLength={10}
                   {...formik.getFieldProps("mobileNumber")}
                   className={`w-full px-4 py-2.5 bg-white border ${
                     formik.touched.mobileNumber && formik.errors.mobileNumber
                       ? "border-red-500"
                       : "border-blue-200"
                   } rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900`}
-                  placeholder="+91 9876543210"
+                  placeholder="9876543210"
                 />
                 {formik.touched.mobileNumber && formik.errors.mobileNumber && (
                   <div className="text-red-500 text-sm mt-1">
