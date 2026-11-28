@@ -31,10 +31,14 @@ function doPost(request) {
     }
 
     const spreadsheet = SpreadsheetApp.openById(sheetId);
-    const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    let sheet = spreadsheet.getSheetByName(SHEET_NAME);
 
     if (!sheet) {
-      return jsonResponse(false, `Sheet tab "${SHEET_NAME}" was not found.`);
+      sheet = spreadsheet.getSheets()[0];
+    }
+
+    if (!sheet) {
+      return jsonResponse(false, "The spreadsheet does not contain a usable sheet tab.");
     }
 
     const timestamp = new Date();
