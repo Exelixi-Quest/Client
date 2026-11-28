@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRight, BriefcaseBusiness, ChevronLeft, ChevronRight, GraduationCap } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, ChevronLeft, ChevronRight, GitBranch, GraduationCap } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const heroImages = [
@@ -95,6 +95,13 @@ export const Hero: React.FC = () => {
 						>
 							<BriefcaseBusiness className="h-5 w-5" />
 							Automate your business with AI
+						</Link>
+						<Link
+							to="/devops-ai-support"
+							className="flex items-center justify-center gap-2 rounded-lg border border-blue-600 bg-blue-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-600 hover:bg-white hover:text-blue-700"
+						>
+							<GitBranch className="h-5 w-5" />
+							Discuss DevOps / AI support
 						</Link>
 					</div>
 
