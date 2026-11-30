@@ -58,7 +58,7 @@ export const JoiningForm: React.FC = () => {
       setSubmitting(true);
       try {
         await submitToGoogleSheets(
-          import.meta.env.VITE_GOOGLE_CANDIDATE_FORM_URL,
+          import.meta.env.VITE_GOOGLE_FORM_URL,
           { enquiryType: "Candidate Enquiry", ...values }
         );
         formik.resetForm();

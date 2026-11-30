@@ -1,11 +1,7 @@
 // Exelixi Google Sheets form bridge
-// Candidate and Business enquiries are routed to separate configured spreadsheets.
+// All enquiry types are routed to tabs in one spreadsheet.
 
-// Candidate and Business enquiries are routed to separate spreadsheets.
-const CANDIDATE_SHEET_ID = "1QQh0mvP6CNAsHgaZCYhyQsXSOt2StXXKhWZjLPpia44";
-const BUSINESS_SHEET_ID = "1YF7vZsarT4LI2hoxEy9U0cpdoDYmTXlRqVoPNcSIKqk";
-const DEVOPS_AI_SUPPORT_SHEET_ID = "1QdzW_sa5dUMelIcrN5opxWLG8zYF7VAWn8mul2s_oL8";
-const SHEET_NAME = "Sheet1";
+const SPREADSHEET_ID = "1QQh0mvP6CNAsHgaZCYhyQsXSOt2StXXKhWZjLPpia44";
 
 function doPost(request) {
   const lock = LockService.getScriptLock();
@@ -19,26 +15,22 @@ function doPost(request) {
 
     const payload = JSON.parse(request.postData.contents);
 
-    let sheetId = "";
+    let sheetName = "";
     if (payload.enquiryType === "Candidate Enquiry") {
-      sheetId = CANDIDATE_SHEET_ID;
-    } else if (payload.enquiryType === "DevOps & AI Support Enquiry") {
-      sheetId = DEVOPS_AI_SUPPORT_SHEET_ID;
+      sheetName = "Candidate Enquiry";
     } else if (payload.enquiryType === "Business Enquiry") {
-      sheetId = BUSINESS_SHEET_ID;
+      sheetName = "Business Enquiry";
+    } else if (payload.enquiryType === "DevOps & AI Support Enquiry") {
+      sheetName = "Devops/Ai Support Enquiry";
     } else {
       return jsonResponse(false, "Unknown enquiry type.");
     }
 
-    const spreadsheet = SpreadsheetApp.openById(sheetId);
-    let sheet = spreadsheet.getSheetByName(SHEET_NAME);
+    const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+    const sheet = spreadsheet.getSheetByName(sheetName);
 
     if (!sheet) {
-      sheet = spreadsheet.getSheets()[0];
-    }
-
-    if (!sheet) {
-      return jsonResponse(false, "The spreadsheet does not contain a usable sheet tab.");
+      return jsonResponse(false, "Sheet tab not found: " + sheetName);
     }
 
     const timestamp = new Date();

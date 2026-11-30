@@ -19,7 +19,7 @@ export const DevOpsAISupportForm: React.FC = () => {
 
     try {
       await submitToGoogleSheets(
-        import.meta.env.VITE_GOOGLE_DEVOPS_AI_SUPPORT_FORM_URL,
+        import.meta.env.VITE_GOOGLE_FORM_URL,
         {
           enquiryType: "DevOps & AI Support Enquiry",
           name: formData.get("name")?.toString() || "",

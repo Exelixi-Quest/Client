@@ -20,7 +20,7 @@ export const BusinessAutomationForm: React.FC = () => {
 
     try {
       await submitToGoogleSheets(
-        import.meta.env.VITE_GOOGLE_BUSINESS_FORM_URL,
+        import.meta.env.VITE_GOOGLE_FORM_URL,
         {
           enquiryType: "Business Enquiry",
           name: formData.get("name")?.toString() || "",
