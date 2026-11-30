@@ -23,8 +23,7 @@ export const WhatsAppButton: React.FC = () => {
         <div className="fixed bottom-24 right-5 z-[9998] w-[calc(100vw-40px)] max-w-sm overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.22)] sm:bottom-24 sm:right-6">
           <div className="flex items-center justify-between bg-blue-600 px-5 py-4 text-white">
             <div>
-              <p className="font-bold">Chat with Exelixi</p>
-              <p className="mt-0.5 text-xs text-blue-100">Usually replies shortly</p>
+              <p className="font-bold">Let's chat on WhatsApp</p>
             </div>
             <button
               type="button"
@@ -66,7 +65,7 @@ export const WhatsAppButton: React.FC = () => {
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
         title="Chat with us on WhatsApp"
-        className="fixed bottom-5 right-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-[0_8px_24px_rgba(37,99,235,0.38)] transition-transform duration-200 hover:-translate-y-1 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-200 sm:bottom-6 sm:right-6"
+        className="fixed bottom-5 right-5 z-[9999] flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.38)] transition-transform duration-200 hover:-translate-y-1 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-200 sm:bottom-6 sm:right-6"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
