@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Linkedin, Youtube, Instagram } from "lucide-react";
+import { Linkedin } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
@@ -56,16 +56,15 @@ export const Footer: React.FC = () => {
               Connect
             </h4>
             <div className="flex gap-3">
-              {[Linkedin, Youtube, Instagram].map((Icon, index) => (
-                <a
-                  key={index}
-                  href="#"
-                  aria-label="Social media"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-100 text-slate-500 transition-colors hover:border-blue-300 hover:text-blue-700"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
+              <a
+                href="https://www.linkedin.com/company/exelixi-technology/posts/?feedView=all"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Exelixi on LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-100 text-slate-500 transition-colors hover:border-blue-300 hover:text-blue-700"
+              >
+                <Linkedin className="h-4 w-4" />
+              </a>
             </div>
             <Link
               to="/company-contact"
