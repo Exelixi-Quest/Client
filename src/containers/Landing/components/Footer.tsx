@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="flex gap-3">
               <a
-                href="https://www.linkedin.com/company/exelixi-technology/posts/?feedView=all"
+                href="https://www.linkedin.com/company/exelixi-technology/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Exelixi on LinkedIn"
