@@ -34,11 +34,11 @@ export const Header: React.FC = () => {
         </button>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#career-programs">Career programs</a>
-          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#devops-cicd">DevOps &amp; CI/CD</a>
-          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#ai-automation">AI automation</a>
-          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#about">About us</a>
-          <a className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" href="#contact">Contact us</a>
+          <Link className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" to="/join">Career programs</Link>
+          <Link className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" to="/devops-ai-support">DevOps &amp; AI support</Link>
+          <Link className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" to="/automate-business">AI &amp; business automation</Link>
+          <Link className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" to="/about">About us</Link>
+          <Link className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-700" to="/contact">Contact us</Link>
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -61,11 +61,11 @@ export const Header: React.FC = () => {
       {isMenuOpen && (
         <nav className="border-t border-blue-100 bg-white px-4 py-5 lg:hidden" aria-label="Mobile navigation">
           <div className="container mx-auto flex flex-col gap-4">
-            <a className="text-slate-700" href="#career-programs" onClick={() => setIsMenuOpen(false)}>Career programs</a>
-            <a className="text-slate-700" href="#devops-cicd" onClick={() => setIsMenuOpen(false)}>DevOps &amp; CI/CD</a>
-            <a className="text-slate-700" href="#ai-automation" onClick={() => setIsMenuOpen(false)}>AI automation</a>
-            <a className="text-slate-700" href="#about" onClick={() => setIsMenuOpen(false)}>About us</a>
-            <a className="text-slate-700" href="#contact" onClick={() => setIsMenuOpen(false)}>Contact us</a>
+            <Link className="text-slate-700" to="/join" onClick={() => setIsMenuOpen(false)}>Career programs</Link>
+            <Link className="text-slate-700" to="/devops-ai-support" onClick={() => setIsMenuOpen(false)}>DevOps &amp; AI support</Link>
+            <Link className="text-slate-700" to="/automate-business" onClick={() => setIsMenuOpen(false)}>AI &amp; business automation</Link>
+            <Link className="text-slate-700" to="/about" onClick={() => setIsMenuOpen(false)}>About us</Link>
+            <Link className="text-slate-700" to="/contact" onClick={() => setIsMenuOpen(false)}>Contact us</Link>
             <div className="flex gap-3 pt-2">
               <Link className="flex-1 rounded-lg border border-blue-200 px-4 py-3 text-center text-sm font-semibold text-slate-700" to="/sign-in">Sign in</Link>
               <Link className="flex-1 rounded-lg bg-blue-600 px-4 py-3 text-center text-sm font-semibold text-white" to="/explore">Explore Exelixi</Link>

@@ -78,9 +78,11 @@ export const Features: React.FC = () => {
         <div id="about" className="mt-16 rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-7 md:p-10">
           <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
             <div>
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">Built around outcomes</p>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600">About Exelixi</p>
               <h3 className="text-2xl font-bold text-slate-950 md:text-3xl">Practical expertise, from learning to implementation.</h3>
-              <p className="mt-4 max-w-2xl leading-7 text-slate-600">Exelixi combines technical guidance, hands-on delivery and professional mentorship to help people and businesses achieve measurable progress.</p>
+              <p className="mt-4 max-w-3xl leading-7 text-slate-600">
+                Established in March 2024 and registered under MSME, Exelixi is a technology education and solutions company with offices in Pune and Bhubaneswar. We serve students and businesses across India, having helped 100+ students build career-ready skills and secure opportunities while delivering technology projects and business automation solutions.
+              </p>
             </div>
             <div className="flex items-center gap-3 rounded-2xl border border-blue-100 bg-white px-5 py-4 text-slate-800">
               <CloudCog className="h-6 w-6 text-blue-600" />

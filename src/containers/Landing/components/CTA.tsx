@@ -28,6 +28,13 @@ export const CTA: React.FC = () => {
             Automate your business with AI{" "}
             <ArrowRight className="h-4 w-4" />
           </Link>
+          <Link
+            to="/devops-ai-support"
+            className="flex items-center justify-center gap-2 rounded-lg border border-white/40 bg-white/10 px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-blue-700"
+          >
+            Get DevOps &amp; AI support
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     </section>
